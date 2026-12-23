@@ -2,18 +2,13 @@
 <html>
 <head>
     <title>Food Delivery Application</title>
-
     <style>
         body {
             font-family: Arial;
             background-color: #f2f2f2;
             text-align: center;
         }
-
-        h1 {
-            color: darkgreen;
-        }
-
+        h1 { color: darkgreen; }
         .food {
             background: white;
             margin: 20px auto;
@@ -21,21 +16,50 @@
             width: 300px;
             border-radius: 10px;
         }
-
         button {
             background: green;
             color: white;
             padding: 10px;
             border: none;
+            cursor: pointer;
         }
     </style>
 </head>
-
 <body>
-
     <h1>Food Delivery Application</h1>
 
     <div class="food">
         <h2>Pizza</h2>
         <p>Price: Rs. 250</p>
-        <button
+        <button onclick="order('Pizza', 250)">Order Now</button>
+    </div>
+
+    <div class="food">
+        <h2>Burger</h2>
+        <p>Price: Rs. 120</p>
+        <button onclick="order('Burger', 120)">Order Now</button>
+    </div>
+
+    <div class="food">
+        <h2>Biryani</h2>
+        <p>Price: Rs. 180</p>
+        <button onclick="order('Biryani', 180)">Order Now</button>
+    </div>
+
+    <h2>Cart</h2>
+    <p id="cart">Empty</p>
+
+    <script>
+        let items = [];
+        let total = 0;
+
+        function order(name, price) {
+            items.push(name);
+            total += price;
+            document.getElementById("cart").textContent =
+                items.join(", ") + " | Total: Rs. " + total;
+        }
+    </script>
+</body>
+</html>
+        
